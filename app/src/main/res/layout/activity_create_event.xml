@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/createEventRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".CreateEvent">
+
+    <!-- Toolbar - זהה לפרופיל -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
+        android:fitsSystemWindows="true">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:background="#48F7C5CC"
+            android:layoutDirection="ltr"
+            app:contentInsetStart="0dp"
+            app:contentInsetStartWithNavigation="0dp"
+            app:contentInsetEndWithActions="0dp"
+            app:title=""
+            android:paddingStart="16dp">
+
+            <ImageView
+                android:id="@+id/logoImage"
+                android:layout_width="400dp"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:contentDescription="PlanIT Logo"
+                android:scaleType="fitStart"
+                android:src="@drawable/planit_logo"
+                android:adjustViewBounds="true"
+                android:layout_gravity="start|center_vertical" />
+
+            <ImageView
+                android:id="@+id/profileImage"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="16dp"
+                android:contentDescription="Profile Image"
+                android:scaleType="centerCrop"
+                android:src="@drawable/default_profile" />
+        </com.google.android.material.appbar.MaterialToolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- תוכן המסך -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:padding="16dp"
+        android:layout_marginBottom="56dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layoutDirection="rtl">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="צור אירוע חדש"
+                android:textSize="20sp"
+                android:textColor="#2B3A67"
+                android:fontFamily="@font/rubikbold"
+                android:layout_marginBottom="16dp" />
+
+            <EditText
+                android:id="@+id/etEventTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="שם האירוע"
+                android:inputType="textPersonName"
+                android:fontFamily="@font/rubikregular"
+                android:layout_marginBottom="16dp" />
+
+            <EditText
+                android:id="@+id/etEventDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="תאריך האירוע"
+                android:inputType="date"
+                android:fontFamily="@font/rubikregular"
+                android:layout_marginBottom="16dp" />
+
+            <EditText
+                android:id="@+id/etEventLocation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="מיקום האירוע"
+                android:inputType="textPostalAddress"
+                android:fontFamily="@font/rubikregular"
+                android:layout_marginBottom="16dp" />
+
+            <EditText
+                android:id="@+id/etEventDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="תיאור האירוע"
+                android:inputType="textMultiLine"
+                android:fontFamily="@font/rubikregular"
+                android:layout_marginBottom="16dp" />
+
+            <EditText
+                android:id="@+id/etGuestNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="מספר מוזמנים"
+                android:inputType="number"
+                android:fontFamily="@font/rubikregular"
+                android:layout_marginBottom="16dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUploadGuestFile"
+                android:layout_width="200dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center_horizontal"
+                android:text="העלה קובץ מוזמנים (Excel)"
+                android:textAllCaps="false"
+                android:backgroundTint="#FFFFFF"
+                android:textColor="#2B3A67"
+                android:textSize="16sp"
+                android:paddingVertical="12dp"
+                android:fontFamily="@font/rubikregular"
+                android:layout_marginBottom="16dp"
+                app:cornerRadius="5dp"
+                app:strokeWidth="3dp"
+                app:strokeColor="@android:color/darker_gray"/>
+
+            <Button
+                android:id="@+id/btnFinish"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="סיום"
+                android:textAllCaps="false"
+                android:backgroundTint="#F7C5CC"
+                android:textColor="#2B3A67"
+                android:textSize="16sp"
+                android:paddingVertical="12dp"
+                android:fontFamily="@font/rubikregular"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/tvSuccessMessage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="אירוע נוצר בהצלחה!"
+                android:textColor="#2B3A67"
+                android:textSize="18sp"
+                android:fontFamily="@font/rubikbold"
+                android:visibility="gone"
+                android:gravity="center"
+                android:layout_marginTop="16dp"/>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ניווט תחתון -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#FFFFFF"
+        app:menu="@menu/bottom_nav_menu"/>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

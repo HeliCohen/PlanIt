@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    android:id="@+id/loginRoot"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#48F7C5CC"
+    tools:context=".LoginActivity"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+<LinearLayout
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:orientation="vertical"
+android:padding="24dp"
+android:gravity="center_horizontal">
+
+<!-- לוגו במרכז -->
+
+    <!-- שדה קלט לאימייל / שם משתמש -->
+    <ImageView
+        android:id="@+id/logoImage"
+        android:layout_width="wrap_content"
+        android:layout_height="250dp"
+        android:layout_marginBottom="0dp"
+        android:contentDescription="PlanIT Logo"
+        android:src="@drawable/planit_logo" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Let's PlanIt your next event unforgettable!"
+        android:textColor="#2B3A67"
+        android:textSize="18sp"
+        android:fontFamily="@font/rubikregular"
+        android:layout_marginBottom="45dp"/>
+
+    <EditText
+    android:id="@+id/etEmail"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="EMAIL"
+    android:inputType="textEmailAddress"
+    android:layout_marginBottom="16dp"
+    android:fontFamily="@font/rubikregular" />
+
+<!-- שדה קלט לסיסמה -->
+<EditText
+    android:id="@+id/etPassword"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="PASSWORD"
+    android:inputType="textPassword"
+    android:layout_marginBottom="16dp"
+    android:fontFamily="@font/rubikregular" />
+
+<!-- כפתור התחברות -->
+<Button
+    android:id="@+id/btnLogin"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="התחבר"
+    android:textAllCaps="false"
+    android:backgroundTint="#F7C5CC"
+    android:textColor="#2B3A67"
+    android:fontFamily="@font/rubikregular"
+    android:layout_marginBottom="16dp"
+    android:paddingVertical="12dp" />
+
+
+
+<!-- קישור להרשמה -->
+<TextView
+    android:id="@+id/tvRegister"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="אין לך חשבון? הירשם כאן"
+    android:textColor="#2B3A67"
+    android:fontFamily="@font/rubikregular"
+    android:textSize="14sp"
+    android:layout_marginTop="16dp" />
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/balloonAnimation"
+        android:layout_width="400dp"
+        android:layout_height="200dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="5dp"
+        android:rotation="90"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        app:lottie_rawRes="@raw/flyingballon" />
+
+
+</LinearLayout>
+    </ScrollView>
+

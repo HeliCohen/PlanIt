@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".MainActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:background="#48F7C5CC"
+            android:layoutDirection="ltr"
+            app:contentInsetStart="0dp"
+            app:contentInsetStartWithNavigation="0dp"
+            app:contentInsetEndWithActions="0dp"
+            app:title=""
+            android:paddingStart="16dp">
+
+            <ImageView
+                android:id="@+id/logoImage"
+                android:layout_width="400dp"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/logo_desc"
+                android:scaleType="fitStart"
+                android:src="@drawable/planit_logo"
+                android:visibility="visible"
+                android:adjustViewBounds="true"
+                android:layout_gravity="start|center_vertical"/>
+
+            <ImageView
+                android:id="@+id/profileImage"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="16dp"
+                android:contentDescription="@string/profile_image_desc"
+                android:scaleType="centerCrop"
+                android:src="@drawable/default_profile"/>
+        </com.google.android.material.appbar.MaterialToolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:id="@+id/mainScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp"
+        android:layout_marginBottom="56dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ברכה מתעדכנת בקוד -->
+            <TextView
+                android:id="@+id/tvGreeting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/rubikregular"
+                android:gravity="center"
+                android:textColor="#2B3A67"
+                android:textSize="20sp"
+                android:text="היי, מוכנ/ה לתכנן משהו גדול? 🎉" />
+
+            <!-- אירועים קרובים שלי למעלה ברוחב מלא -->
+            <LinearLayout
+                android:id="@+id/rowUpcomingAndCreate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="#48F7C5CC"
+                    android:padding="12dp"
+                    android:elevation="4dp">
+
+                    <!-- כותרת + אייקון טבעות -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/tvUpcomingEventsTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="אירועים קרובים שלי"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#2B3A67" />
+
+                        <ImageView
+                            android:id="@+id/ivRings"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginStart="6dp"
+                            android:src="@drawable/ic_rings"
+                            android:contentDescription="@string/logo_desc"
+                            android:adjustViewBounds="true" />
+                    </LinearLayout>
+
+                    <!-- הפאנל המקורי של האירוע הקרוב -->
+                    <LinearLayout
+                        android:id="@+id/panelUpcomingEvent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#FFFFFF"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="12dp"
+                        android:elevation="4dp"
+                        android:layout_marginTop="8dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <TextView
+                            android:id="@+id/tvUpcomingEventTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#2B3A67"
+                            android:textSize="20sp"
+                            android:fontFamily="@font/rubikbold"
+                            android:text="שם האירוע" />
+
+                        <TextView
+                            android:id="@+id/tvUpcomingEventDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#2B3A67"
+                            android:textSize="16sp"
+                            android:fontFamily="@font/rubikregular"
+                            android:layout_marginTop="4dp"
+                            android:text="תאריך" />
+
+                        <TextView
+                            android:id="@+id/tvUpcomingEventHour"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#2B3A67"
+                            android:textSize="16sp"
+                            android:fontFamily="@font/rubikregular"
+                            android:text="שעה" />
+
+                        <TextView
+                            android:id="@+id/tvUpcomingEventLocation"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#2B3A67"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/rubikregular"
+                            android:layout_marginTop="2dp"
+                            android:text="מיקום" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- מתחת: שני כרטיסים מוקטנים כדי לפנות מקום למשימות -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="12dp"
+                android:weightSum="2">
+
+                <!-- צור אירוע חדש מוקטן -->
+                <LinearLayout
+                    android:id="@+id/llCreateEventCard"
+                    android:layout_width="0dp"
+                    android:layout_height="88dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="#48F7C5CC"
+                    android:gravity="center"
+                    android:elevation="4dp"
+                    android:padding="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="צור אירוע חדש"
+                        android:textSize="18sp"
+                        android:textColor="#2B3A67"
+                        android:gravity="center"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="➕"
+                        android:textSize="22sp"
+                        android:gravity="center"/>
+                </LinearLayout>
+
+                <!-- כל האירועים שלי מוקטן -->
+                <LinearLayout
+                    android:id="@+id/llMyEventsCard"
+                    android:layout_width="0dp"
+                    android:layout_height="88dp"
+                    android:layout_weight="1"
+                    android:background="#48F7C5CC"
+                    android:gravity="center"
+                    android:elevation="4dp"
+                    android:padding="8dp"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#2B3A67"
+                        android:textSize="18sp"
+                        android:fontFamily="@font/rubikregular"
+                        android:gravity="center"
+                        android:text="כל האירועים שלי" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="22sp"
+                        android:textColor="#2B3A67"
+                        android:gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:text="📅" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- משימות לביצוע גבוה וברור יותר -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="32dp"
+                android:background="#48F7C5CC"
+                android:gravity="start"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:fontFamily="@font/rubikbold"
+                    android:textColor="#2B3A67"
+                    android:textSize="20sp"
+                    android:text="משימות לביצוע" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="280dp"
+                    android:background="#FFFFFF"
+                    android:elevation="4dp"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <androidx.fragment.app.FragmentContainerView
+                        android:id="@+id/tasksFragment"
+                        android:name="com.example.planit.fragment.TasksFragment"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        tools:layout="@layout/fragment_tasks" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#FFFFFF"
+        app:menu="@menu/bottom_nav_menu" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

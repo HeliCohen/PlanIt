@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">PlanIt</string>
+    <string name="default_web_client_id">332492766542-3jf0jdja0o5dvulvtk4gv0l24bhe28bf.apps.googleusercontent.com</string>
+
+    <string name="home_tasks_title">משימות לאירוע:</string>
+    <string name="btn_add_task">➕ הוסף משימה</string>
+    <string name="home_tasks_list_desc">רשימת משימות למסך הבית</string>
+
+    <string name="logo_desc">PlanIT logo</string>
+    <string name="profile_image_desc">User profile image</string>
+
+
+</resources>

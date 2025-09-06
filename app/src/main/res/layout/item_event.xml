@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@android:color/white"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="8dp"
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp"
+    android:layout_marginLeft="12dp"
+    android:layout_marginRight="12dp"
+    android:padding="16dp"
+    android:elevation="4dp">
+
+    <!-- תיבת תאריך בצד ימין -->
+    <LinearLayout
+        android:id="@+id/dateBox"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentRight="true"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="#F7C5CC">
+
+        <TextView
+            android:id="@+id/tvDay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="19"
+            android:textColor="#2B3A67"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/rubikbold" />
+
+        <TextView
+            android:id="@+id/tvMonth"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="מרץ"
+            android:textColor="#2B3A67"
+            android:textSize="14sp"
+            android:fontFamily="@font/rubikregular" />
+    </LinearLayout>
+
+    <!-- פרטי האירוע -->
+    <LinearLayout
+        android:id="@+id/detailsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toStartOf="@id/dateBox"
+        android:layout_toLeftOf="@id/dateBox"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentLeft="true"
+        android:layout_marginEnd="56dp"
+        android:layout_marginRight="56dp"
+        android:orientation="vertical"
+        android:gravity="right">
+
+        <TextView
+            android:id="@+id/tvEventName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="שם האירוע"
+            android:textSize="18sp"
+            android:textColor="#2B3A67"
+            android:fontFamily="@font/rubikbold"
+            android:layout_marginBottom="4dp" />
+
+        <!-- שורה: תאריך + פח משמאל בלי חפיפה -->
+        <LinearLayout
+            android:id="@+id/rowDateAndDelete"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layoutDirection="rtl"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvEventDateTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2025-06-14 | 18:00"
+                android:textSize="14sp"
+                android:textColor="#444"
+                android:fontFamily="@font/rubikregular" />
+
+            <ImageButton
+                android:id="@+id/btnDeleteEvent"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="מחק אירוע"
+                android:src="@android:drawable/ic_menu_delete"
+                android:tint="#2B3A67" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvEventLocation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="אולמי היובל, תל אביב"
+            android:textSize="14sp"
+            android:textColor="#444"
+            android:fontFamily="@font/rubikregular"
+            android:layout_marginTop="4dp"/>
+    </LinearLayout>
+
+    <!-- הוסר הכפתור הישן מהשורש כדי למנוע חפיפה -->
+</RelativeLayout>

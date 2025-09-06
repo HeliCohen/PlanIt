@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="12dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp"
+    android:layout_marginStart="12dp"
+    android:layout_marginEnd="12dp"
+    android:background="@android:color/white"
+    android:elevation="2dp">
+
+    <CheckBox
+        android:id="@+id/cbDone"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentStart="true"
+        android:layout_centerVertical="true" />
+
+    <LinearLayout
+        android:id="@+id/contentCol"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toEndOf="@id/cbDone"
+        android:layout_toLeftOf="@id/btnDeleteTask"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:orientation="vertical"
+        android:gravity="right">
+
+        <TextView
+            android:id="@+id/tvTaskTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="שם משימה"
+            android:textSize="16sp"
+            android:textColor="#2B3A67"
+            android:fontFamily="@font/rubikbold" />
+
+        <TextView
+            android:id="@+id/tvTaskDue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="דד ליין: 2025-09-15"
+            android:textSize="13sp"
+            android:textColor="#666666"
+            android:fontFamily="@font/rubikregular"
+            android:layout_marginTop="2dp" />
+
+        <!-- שורת אחריות + כפתורים -->
+        <LinearLayout
+            android:id="@+id/rowAssignee"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="right"
+            android:layout_marginTop="4dp">
+
+            <TextView
+                android:id="@+id/tvAssignee"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="אחריות: לא הוגדר"
+                android:textSize="13sp"
+                android:textColor="#2B3A67"
+                android:fontFamily="@font/rubikregular"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnAssign"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="אחריות"
+                android:textSize="12sp"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:backgroundTint="#F7C5CC"
+                android:textColor="#2B3A67" />
+
+            <ImageButton
+                android:id="@+id/btnWhatsapp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_menu_send"
+                android:contentDescription="שלח בוואטסאפ" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnDeleteTask"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:padding="12dp"
+        android:src="@android:drawable/ic_menu_delete"
+        android:contentDescription="מחק משימה" />
+</RelativeLayout>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layoutDirection="rtl"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:id="@+id/tvHomeEventTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/home_tasks_title"
+        android:textColor="#2B3A67"
+        android:textSize="18sp"
+        android:fontFamily="@font/rubikbold"
+        android:layout_marginBottom="8dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvHomeTasks"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:nestedScrollingEnabled="false"
+        android:contentDescription="@string/home_tasks_list_desc"
+        tools:listitem="@layout/task_item_view"
+        tools:ignore="SpeakableTextPresent" />
+
+    <Button
+        android:id="@+id/btnHomeAddTask"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_add_task"
+        android:backgroundTint="#F7C5CC"
+        android:textColor="#2B3A67"
+        android:fontFamily="@font/rubikbold"
+        android:textSize="16sp"
+        android:padding="12dp" />
+</LinearLayout>

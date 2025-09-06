@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    android:background="#FFFFFF"
+    android:layoutDirection="rtl"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="right">
+
+        <!-- כותרת ראשית -->
+        <TextView
+            android:id="@+id/tvHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="פרטי האירוע"
+            android:textSize="22sp"
+            android:textColor="#2B3A67"
+            android:fontFamily="@font/rubikbold"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- פרטי האירוע -->
+        <TextView android:id="@+id/tvEventTitle"     style="@style/EventDetailLabel"/>
+        <TextView android:id="@+id/tvEventDate"      style="@style/EventDetailLabel"/>
+        <TextView android:id="@+id/tvEventHour"      style="@style/EventDetailLabel"/>
+        <TextView android:id="@+id/tvEventLocation"  style="@style/EventDetailLabel"/>
+        <TextView android:id="@+id/tvEventDesc"      style="@style/EventDetailLabel"/>
+        <TextView
+            android:id="@+id/tvGuestsCount"
+            style="@style/EventDetailLabel"
+            android:layout_marginBottom="12dp"/>
+        <TextView
+            android:id="@+id/tvRsvpCount"
+            style="@style/EventDetailLabel"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- כפתורים לפעולות -->
+        <Button
+            android:id="@+id/btnViewGuestsExcel"
+            style="@style/EventActionButton"
+            android:text="📄 צפייה ברשימת המוזמנים"/>
+
+        <Button
+            android:id="@+id/btnSendInvitation"
+            style="@style/EventActionButton"
+            android:text="✉️ שליחת הזמנה"/>
+
+        <!-- כותרת משימות -->
+        <TextView
+            android:id="@+id/tvTasksHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="משימות לקראת האירוע"
+            android:textSize="18sp"
+            android:textColor="#2B3A67"
+            android:fontFamily="@font/rubikbold"
+            android:layout_marginTop="24dp"/>
+
+        <!-- כפתור הוספת משימה -->
+        <Button
+            android:id="@+id/btnAddTask"
+            style="@style/EventActionButton"
+            android:text="➕ הוסף משימה"/>
+
+        <!-- רשימת המשימות -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTasks"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"/>
+
+        <!-- Spacer דוחף את הכפתור לתחתית -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+        <!-- כפתור עריכה בתחתית -->
+        <Button
+            android:id="@+id/btnEditEvent"
+            style="@style/EventActionButton"
+            android:text="✏️ עריכת אירוע"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp"/>
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>
